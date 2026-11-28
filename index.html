@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Indri.</title>
+<style>
+:root{--iv:#f4ecdc;--cr:#e8dcc3;--ro:#c4908c;--bu:#6b2a37;--sg:#8f9b80;--es:#2a1c17;--se:"Iowan Old Style","Palatino Linotype",Palatino,"Noto Serif","Book Antiqua",Georgia,serif;--sa:"Helvetica Neue",Roboto,"Segoe UI",Arial,sans-serif;--hw:"Segoe Script","Bradley Hand","Snell Roundhand",cursive}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:hidden;scroll-behavior:smooth}
+body{background:var(--iv);color:var(--es);font:400 1rem/1.7 var(--se);overflow-x:hidden}
+body.lock{overflow:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+#defs{position:absolute;width:0;height:0}
+#cv{position:fixed;inset:0;z-index:0;pointer-events:none}
+#cur{position:fixed;left:-9px;top:-9px;width:18px;height:18px;border:1px solid var(--ro);border-radius:50%;pointer-events:none;z-index:30;display:none}
+@media(hover:hover) and (pointer:fine){#cur{display:block}}
+main{position:relative;z-index:1}
+section{position:relative;padding:18vh 8vw;overflow:hidden}
+.no{position:absolute;left:8vw;top:6vh;font:italic .9rem var(--se);color:var(--bu)}
+.hw{font:1.05rem var(--hw);color:var(--sg)}
+/* opening */
+#veil{position:fixed;inset:0;z-index:20;background:var(--iv) url("jack1.jpg") center/cover no-repeat;clip-path:inset(0);transition:clip-path 2s cubic-bezier(.76,0,.24,1);overflow:hidden}
+#veil.go{clip-path:inset(0 0 100% 0)}
+.vi{position:absolute;inset:0;padding:6vh 8vw 4vh;display:flex;flex-direction:column;transition:transform 1.6s ease,opacity 1.2s ease}
+.go .vi{transform:translateY(-10vh);opacity:0}
+.v0{display:flex;justify-content:space-between;gap:2rem;font:.72rem/1.5 var(--sa);letter-spacing:.26em}
+.v0 span:last-child{max-width:11rem;text-align:right}
+#veil h1{font:300 clamp(4rem,19vw,10rem)/.9 var(--se);font-style:italic;color:var(--bu);margin-top:6vh;letter-spacing:-.03em}
+.vd{margin-top:2vh;font:.8rem var(--sa);letter-spacing:.2em}
+.fw{position:relative;flex:1;min-height:0;margin:2vh 0}
+#hf{position:absolute;inset:0;width:100%;height:100%}
+#enter{align-self:flex-start;background:none;border:0;border-bottom:1px solid var(--bu);padding:.9rem 0;font:italic 1.25rem var(--se);color:var(--es);cursor:pointer}
+#enter:focus-visible{outline:2px solid var(--ro);outline-offset:4px}
+/* reveal */
+.rv{opacity:0;transition:opacity 2s ease}.rv.in{opacity:1}
+.w{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity 1.8s ease calc(var(--i)*.3s),transform 2.2s ease calc(var(--i)*.3s)}
+.in .w{opacity:1;transform:none}
+.rule{display:block;height:1px;background:var(--es);margin:1.2rem 0;transform-origin:left;transform:scaleX(0);transition:transform 2.4s ease,opacity 2s}
+.rule.in{transform:none;opacity:.5}
+/* A two years */
+.two{min-height:100vh}
+.big{font:300 clamp(9rem,52vw,24rem)/.8 var(--se);letter-spacing:-.06em;color:var(--bu);margin-left:-3vw}
+.dts{margin:7vh 0 0 24vw;max-width:15rem}
+.dts p{font:italic 1.35rem var(--se)}
+.vt{position:absolute;right:7vw;top:20vh;writing-mode:vertical-rl;font:.72rem var(--sa);letter-spacing:.3em;color:rgba(42,28,23,.6)}
+.br{width:38vw;max-width:190px;margin:6vh 0 0 auto}
+/* letter */
+#letter{padding-top:22vh}
+.lt{font:italic 300 clamp(2.6rem,11vw,5.4rem)/1 var(--se);color:var(--bu);max-width:8em;margin-bottom:1rem}
+.hw.rv{display:block;transform:rotate(-4deg);margin:0 0 12vh 12vw}
+.ltr{max-width:35rem;margin-left:auto}
+.ltr p{font-size:1.08rem;line-height:1.95;margin:0 0 2.2em}
+.ltr .gr{font:italic 300 1.9rem/1.3 var(--se);color:var(--bu)}
+.ltr em{color:var(--bu)}
+.lh{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem}.lb{width:26vw;max-width:110px;flex:none}
+/* B little things */
+#little{min-height:130vh}
+.ph{font:300 clamp(2rem,9vw,4.6rem)/1.05 var(--se);margin-bottom:11vh;max-width:11em}
+.ph.b{margin-left:20vw;font-style:italic;color:var(--bu)}
+.ph.c{margin-left:3vw;font:300 clamp(1.3rem,6vw,2.4rem)/1.2 var(--sa);letter-spacing:.04em}
+.ph.d{margin-left:28vw;font-style:italic}
+/* C garden */
+#garden{height:300vh;padding:0;overflow:visible}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#gs{position:absolute;inset:0;width:100%;height:100%}
+.cap{position:absolute;left:8vw;top:12vh;font:italic 300 clamp(2rem,8vw,3.6rem)/1 var(--se)}
+.cap small{display:block;margin-top:.8rem}
+/* D last page */
+#last{min-height:120vh;padding-bottom:0}
+.stm{font:italic 300 clamp(2.4rem,10.5vw,6rem)/1.05 var(--se);max-width:9em}
+.to{margin:8vh 0 0 18vw;font:1.5rem var(--se);color:var(--bu)}
+.sg{margin:3vh 0 0 18vw;font:.78rem var(--sa);letter-spacing:.2em}
+#endf{width:min(60vw,300px);margin:6vh auto 0}
+@media(min-width:860px){.dts{margin-left:38vw}.big{margin-left:6vw}.ltr{margin-right:8vw}.ph.b{margin-left:30vw}.ph.d{margin-left:44vw}.to,.sg{margin-left:30vw}}
+/* flowers */
+.fs{display:block;overflow:visible;width:100%;height:auto}
+.pt{transform:scale(0);opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:transform 2.6s cubic-bezier(.2,.8,.2,1) var(--d),opacity 1.8s ease var(--d)}
+.pt.c{transform-origin:50% 50%}
+.on .pt{transform:scale(1);opacity:1}
+.hd{transform-box:fill-box;transform-origin:50% 50%;transition:transform 5s ease,opacity 5s ease}
+.on.cl .hd{transform:scale(.35);opacity:.15;transition-delay:2.5s}
+.stk{fill:none;stroke:#566249;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 3s ease}
+.on .stk{stroke-dashoffset:0}
+.vn{fill:none;stroke:rgba(60,20,28,.25);stroke-width:.5;stroke-linecap:round}
+.rim{fill:none;stroke:rgba(255,246,236,.6);stroke-width:.9;stroke-linecap:round}
+.sp{fill:none;stroke:rgba(50,14,22,.6);stroke-width:1.1;stroke-linecap:round}
+.sp2{fill:none;stroke:rgba(255,235,225,.45);stroke-width:.8;stroke-linecap:round}
+.pet{fill:none;stroke:#566249;stroke-width:1.2;stroke-linecap:round}
+.th{fill:#4a5740}
+path[fill^=url]{stroke:rgba(60,20,28,.3);stroke-width:.5;stroke-linejoin:round}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:sw 9s ease-in-out infinite alternate}
+.pw{transform-box:fill-box;transform-origin:50% 100%;animation:pw 7s ease-in-out infinite alternate}
+.lite .pw{animation:none}
+.z *{animation-play-state:paused!important}
+@keyframes sw{to{transform:rotate(1.8deg)}}
+@keyframes pw{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+@media(prefers-reduced-motion:reduce){*,::before{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="lock">
+<audio id="bgm" src="Whitley.mp3" loop preload="auto" autoplay playsinline style="display:none" aria-hidden="true"></audio>
+<svg id="defs" aria-hidden="true"></svg>
+<canvas id="cv" aria-hidden="true"></canvas>
+<div id="cur" aria-hidden="true"></div>
+
+<div id="veil"><div class="vi">
+<div class="v0"><span>028</span><span>A WORLD MADE OF LITTLE THINGS</span></div>
+<h1>For Indri.</h1>
+<p class="vd">28.11.2024 — 28.11.2026</p>
+<div class="fw"><svg id="hf" class="fs" data-p="A" data-o="2" data-sd="28" data-h="150" viewBox="-75 -205 150 215" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"></svg></div>
+<button id="enter" type="button">Enter this little world</button>
+</div></div>
+
+<main>
+<section id="two" class="two">
+<p class="no">i</p>
+<div class="big rv" role="img" aria-label="02">02</div>
+<div class="dts"><p class="rv">28 November 2024</p><i class="rule rv"></i><p class="rv">28 November 2026</p></div>
+<p class="vt rv">two years</p>
+<svg class="fs br" data-p="A" data-o="1" data-sd="7" viewBox="-75 -205 150 215" aria-hidden="true"></svg>
+</section>
+
+<section id="letter">
+<p class="no">ii</p>
+<div class="lh"><h2 class="lt rv">A letter, just for you.</h2><svg class="fs lb" data-p="C" data-o="1" data-sd="4" viewBox="-75 -205 150 215" aria-hidden="true"></svg></div>
+<span class="hw rv">read slowly</span>
+<article class="ltr">
+<p class="gr rv">happy 2nd anniversary, indriii</p>
+<p class="rv">28 november 2024 - 28 november 2026. ga nyangka ya udah 2 tahun aja kita bareng. rasanya masih banyak hal yang baru kemarin kita lewatin, tapi ternyata sekarang udah sejauh ini. selama 2 tahun ini pasti banyak banget cerita kita, dari yang bikin seneng, ketawa karena hal ga jelas, cerita random setiap hari, sampai hal-hal yang mungkin pernah bikin kita sama-sama kesel atau sedih.</p>
+<p class="rv">aku tau hubungan kita ga selalu berjalan mulus, pasti ada aja masalah, salah paham, atau hal kecil yang akhirnya jadi besar. aku juga sadar masih banyak kurangnya, masih sering salah, kadang mungkin belum bisa ngerti kamu sepenuhnya, dan ada sikap atau perkataan aku yang tanpa sadar bikin kamu kecewa. maaf yaa kalau selama ini masih banyak hal dari aku yang belum sesuai sama apa yang kamu harapkan.</p>
+<p class="rv">tapi satu hal yang mau aku bilang, <em>aku seneng bisa kenal kamu dan punya kesempatan buat jalan sejauh ini sama kamu</em>. mungkin aku ga selalu bisa nunjukin semuanya lewat kata-kata, tapi aku beneran menghargai keberadaan kamu. aku seneng bisa punya seseorang buat diajak cerita, berbagi hal-hal kecil, dan jadi bagian dari hari-hari aku.</p>
+<p class="rv">aku juga ga mau hubungan kita cuma bertahan karena udah lama bareng. aku pengen kita emang <em>sama-sama mau, sama-sama nyaman, dan sama-sama berusaha</em>. kalau ada masalah semoga kita bisa ngobrol baik-baik, kalau ada yang kurang bisa saling ngingetin, dan kalau ada yang salah bisa sama-sama belajar, bukan malah saling menjauh.</p>
+<p class="rv">semoga kedepannya kita bisa lebih ngerti satu sama lain, lebih dewasa dalam menghadapi masalah, dan ga gampang nyerah cuma karena keadaan lagi ga sesuai sama yang kita mau. aku juga pengen bisa jadi seseorang yang lebih baik buat kamu, bukan cuma lewat janji, tapi dari sikap aku sehari-hari.</p>
+<p class="rv">terima kasih yaa indri udah nemenin aku sampai hari ini, terima kasih buat semua cerita, waktu, perhatian, dan hal-hal kecil yang udah kita lewatin bareng. mungkin ada beberapa hal yang ga selalu aku ungkapin, tapi bukan berarti aku ga menghargai semuanya.</p>
+<p class="rv">happy anniversary yang ke-2 yaaa. semoga masih banyak tanggal 28 berikutnya yang bisa kita rayain, masih banyak cerita yang bisa kita buat, dan masih banyak hal yang bisa kita lewatin bareng. aku ga minta semuanya harus selalu sempurna, aku cuma berharap kita bisa terus saling ngerti dan saling jaga.</p>
+<p class="gr rv">i love you, indri.</p>
+</article>
+</section>
+
+<section id="little">
+<p class="no">iii</p>
+<p class="ph a" data-w data-s=".06">the little things</p>
+<p class="ph b" data-w data-s="-.04">every ordinary day</p>
+<p class="ph c" data-w data-s=".08">all the conversations</p>
+<p class="ph d" data-w data-s="-.06">the things we remember</p>
+</section>
+
+<section id="garden">
+<div class="stick">
+<p class="no">iv</p>
+<p class="cap rv">the garden<small class="hw">grows a little as you scroll</small></p>
+<svg id="gs" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><g id="gg"></g></svg>
+</div>
+</section>
+
+<section id="last">
+<p class="no">v</p>
+<h2 class="stm" data-w>Some stories are not meant to be rushed.</h2>
+<p class="to rv">To more chapters of us.</p>
+<p class="sg rv">Indri — 28.11.2026</p>
+<svg id="endf" class="fs" data-p="B" data-o="2" data-sd="11" viewBox="-75 -205 150 215" aria-hidden="true"></svg>
+</section>
+</main>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const f=n=>+n.toFixed(1);
+const GR={gA1:['#8f4a55','#cf9a98','#f0d3cb'],gA2:['#6b2a37','#a8606b','#d49c9a'],gB1:['#4a1620','#7f3342','#b46a76'],gB2:['#2f0d14','#5e2230','#8c4352'],gC1:['#c9a08f','#ecd2c2','#fbf3e6'],gC2:['#b88a7c','#dcb8a9','#f2dfd2']};
+$('#defs').innerHTML='<defs>'+Object.entries(GR).map(([id,c])=>`<radialGradient id="${id}" cx=".5" cy="1" r="1.05" fx=".5" fy="1">${c.map((x,i)=>`<stop offset="${[0,.55,1][i]}" stop-color="${x}"/>`).join('')}</radialGradient>`).join('')+'<linearGradient id="gL" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3f4d36"/><stop offset="1" stop-color="#8fa17c"/></linearGradient></defs>';
+// rose petal: rounded lobe, base at the rose centre
+const lobe=(r,w,g,d,a)=>`<g transform="rotate(${f(a)})"><g class=pt style="--d:${f(d)}s"><g class=pw style="animation-delay:-${f(d*2)}s"><path d="M0 0C${f(-w*.5)} ${f(-r*.05)} ${f(-w*1.12)} ${f(-r*.45)} ${f(-w*.95)} ${f(-r*.75)}C${f(-w*.8)} ${f(-r*.98)} ${f(-w*.3)} ${f(-r*1.03)} 0 ${f(-r)}C${f(w*.3)} ${f(-r*1.03)} ${f(w*.8)} ${f(-r*.98)} ${f(w*.95)} ${f(-r*.75)}C${f(w*1.12)} ${f(-r*.45)} ${f(w*.5)} ${f(-r*.05)} 0 0Z" fill="url(#${g})"/><path class=rim d="M${f(-w*.88)} ${f(-r*.7)}C${f(-w*.72)} ${f(-r*.92)} ${f(-w*.3)} ${f(-r*.97)} 0 ${f(-r*.94)}C${f(w*.3)} ${f(-r*.97)} ${f(w*.72)} ${f(-r*.92)} ${f(w*.88)} ${f(-r*.7)}"/><path class=vn d="M${f(-w*.38)} ${f(-r*.88)}Q${f(-w*.3)} ${f(-r*.5)} ${f(-w*.1)} ${f(-r*.2)}M${f(w*.4)} ${f(-r*.86)}Q${f(w*.28)} ${f(-r*.5)} ${f(w*.12)} ${f(-r*.22)}"/></g></g></g>`;
+const rose=(R,d0,pal,open)=>{const o=`g${pal}1`,i=`g${pal}2`;let s='';
+ [[5,40,34,o,0],[5,33,28,o,36],[4,25,22,i,18],[3,17,15,i,50]].slice(open==0?2:open==1?1:0).forEach(([n,r,w,g,off],l)=>{for(let k=0;k<n;k++)s+=lobe(r*(.95+R()*.1),w*(.95+R()*.08),g,d0+l*.8+k*.14,360/n*k+off+(R()-.5)*8)});
+ let a='',b='';for(let t=0;t<13;t+=.3){const rr=1+t*.62;a+=`${t?'L':'M'}${f(Math.cos(t)*rr)} ${f(Math.sin(t)*rr)}`;b+=`${t?'L':'M'}${f(-Math.cos(t)*rr)} ${f(-Math.sin(t)*rr)}`}
+ return s+`<g class="pt c" style="--d:${f(d0+3)}s"><circle r=9.5 fill="url(#${i})"/><path class=sp d="${a}"/><path class=sp2 d="${b}"/></g>`};
+// serrated rose leaflet
+const LF=(L,w,x,y,r)=>{let a='',b='';const N=9;for(let k=1;k<N;k++){const t=k/N,e=w*Math.sin(Math.PI*Math.pow(t,.8))+(k%2?0:1.3);a+=`L${f(-e)} ${f(-L*t)}`;b=`L${f(e)} ${f(-L*t)}`+b}
+ return `<g transform="translate(${x} ${y}) rotate(${r})"><path fill="url(#gL)" d="M0 0${a}L0 ${-L}${b}Z"/><path class=vn d="M0 0V${f(-L*.92)}M0 ${f(-L*.3)}l${f(-w*.6)} ${f(-L*.16)}M0 ${f(-L*.3)}l${f(w*.6)} ${f(-L*.16)}M0 ${f(-L*.55)}l${f(-w*.55)} ${f(-L*.14)}M0 ${f(-L*.55)}l${f(w*.55)} ${f(-L*.14)}"/></g>`};
+const compound=(x,y,a,sc,d)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(a)}) scale(${f(sc)})"><g class=pt style="--d:${f(d)}s"><path class=pet d="M0 0Q4 -9 0 -20"/>${LF(19,7.5,0,-20,0)}${LF(14,5.8,0,-10,-52)}${LF(14,5.8,0,-10,52)}</g></g>`;
+const flower=(seed,h,pal,open,hs)=>{
+ const R=rng(seed),dx=(R()-.5)*40,q=t=>[2*(1-t)*t*dx*.2+t*t*dx,-2*(1-t)*t*h*.5-t*t*h];
+ let s=`<path class=stk pathLength=1 d="M0 0Q${f(dx*.2)} ${f(-h*.5)} ${f(dx)} ${-h}"/>`;
+ [.18,.4,.62,.84].forEach((t,i)=>{const[x,y]=q(t),k=i%2?-1:1;s+=`<g class=pt style="--d:${f(t*2.4)}s"><path class=th d="M${f(x)} ${f(y)}l${k*4.5} -1.5l${-k*.5} 3z"/></g>`});
+ [.3,.52,.72].forEach((t,i)=>{const[x,y]=q(t);s+=compound(x,y,(i%2?1:-1)*(52+R()*12),.85+R()*.2,t*2.4+.3)});
+ return `<g class=fl style="animation-delay:-${f(R()*30)}s">${s}<g transform="translate(${f(dx)} ${-h}) rotate(${f(dx*.3)}) scale(${hs||1})"><g class=hd>${rose(R,2.6,pal,open)}</g></g></g>`};
+$$('svg.fs').forEach(e=>{e.innerHTML=flower(+e.dataset.sd,+e.dataset.h||150,e.dataset.p||'A',+(e.dataset.o??2),1)});
+// scroll garden: roses only, varied palette and bloom stage
+const gW=innerWidth>760?900:400,gN=gW>400?12:7,gr=rng(28),it=[];
+for(let i=0;i<gN;i++)it.push({x:(i+.5)/gN*gW+(gr()-.5)*gW/gN*.5,p:'ABCABCAB'[i%8],o:[2,2,1,2,0,1,2,1][i%8],sc:.6+gr()*.3,h:200+gr()*160,t:((i*5)%gN)/gN*.85+.04,sd:i+3});
+it.sort((a,b)=>a.sc-b.sc);
+$('#gs').setAttribute('viewBox',`0 0 ${gW} 640`);
+$('#gg').innerHTML=it.map(o=>`<g transform="translate(${f(o.x)} 640) scale(${f(o.sc)})" opacity="${f(.6+(o.sc-.6)*1.3)}"><g class="gf lite" data-t="${f(o.t)}">${flower(o.sd,o.h,o.p,o.o,1)}</g></g>`).join('');
+$$('[data-w]').forEach(e=>{e.innerHTML=e.textContent.split(' ').map((w,i)=>`<span class=w style="--i:${i}">${w}</span>`).join(' ')});
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{const t=e.target,s=t.matches('svg.fs');
+ if(s)t.classList.toggle('z',!e.isIntersecting);
+ if(e.isIntersecting){t.classList.add(s?'on':'in');if(!s)io.unobserve(t)}}),{threshold:.15});
+io.observe($('#hf'));
+const watch=()=>$$('main .rv,main [data-w],main svg.fs').forEach(e=>io.observe(e));
+// scroll loop
+const gfs=$$('.gf'),par=$$('[data-s]'),gs=$('#garden'),ef=$('#endf');let tk=0;
+const upd=()=>{tk=0;const vh=innerHeight,r=gs.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-vh)));
+ gfs.forEach(e=>e.classList.toggle('on',RM||p>+e.dataset.t));
+ if(!RM)par.forEach(e=>{const q=e.parentNode.getBoundingClientRect();e.style.transform=`translate3d(0,${f((q.top+q.height/2-vh/2)*e.dataset.s)}px,0)`});
+ ef.classList.toggle('cl',scrollY+vh>=document.documentElement.scrollHeight-60)};
+addEventListener('scroll',()=>{tk||(tk=requestAnimationFrame(upd))},{passive:true});
+addEventListener('resize',upd);upd();
+history.scrollRestoration='manual';
+// music: autoplay, loop terus, tanpa kontrol
+(()=>{const a=document.getElementById('bgm');if(!a)return;a.loop=true;a.volume=1;
+const go=()=>{const r=a.play();if(r&&r.then)r.then(off,()=>{})};
+const evs=['pointerdown','touchstart','touchend','click','keydown','wheel','scroll','mousemove'];
+const off=()=>evs.forEach(e=>removeEventListener(e,go,true));
+evs.forEach(e=>addEventListener(e,go,{capture:true,passive:true}));
+a.addEventListener('ended',()=>{a.currentTime=0;a.play().catch(()=>{})});
+a.addEventListener('pause',()=>{if(!document.hidden)a.play().catch(()=>{})});
+go();window.addEventListener('load',go);document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});
+window.__bgmGo=go})();
+// enter
+$('#enter').onclick=()=>{window.__bgmGo&&window.__bgmGo();const v=$('#veil');scrollTo(0,0);document.body.classList.remove('lock');v.classList.add('go');setTimeout(watch,RM?0:600);setTimeout(()=>v.remove(),RM?0:2200)};
+// ambient petals + cursor ring
+const cv=$('#cv'),c=cv.getContext('2d'),cur=$('#cur');let W,Hh,mx=-999,my=-999,rx=-50,ry=-50;
+const rs=()=>{const D=Math.min(devicePixelRatio||1,1.5);W=innerWidth;Hh=innerHeight;cv.width=W*D;cv.height=Hh*D;c.setTransform(D,0,0,D,0,0)};
+rs();addEventListener('resize',rs);addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const cols=['196,144,140','107,42,55','143,155,128','224,190,180'];
+const ps=Array.from({length:innerWidth<600?14:30},(_,i)=>({x:Math.random()*W,y:Math.random()*Hh,r:4+Math.random()*6,a:Math.random()*6.28,va:(Math.random()-.5)*.012,vy:.12+Math.random()*.3,ph:Math.random()*6.28,c:cols[i%4],al:.25+Math.random()*.35}));
+let lt=0;
+const loop=t=>{const dt=Math.min(40,t-lt)/16.7;lt=t;c.clearRect(0,0,W,Hh);
+ for(const p of ps){if(!RM){p.y+=p.vy*dt;p.x+=Math.sin(t*.0005+p.ph)*.35*dt;p.a+=p.va*dt;
+  const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<110&&d>0){p.x+=dx/d*(110-d)*.03;p.y+=dy/d*(110-d)*.03}
+  if(p.y>Hh+20){p.y=-20;p.x=Math.random()*W}}
+  const r=p.r;c.save();c.translate(p.x,p.y);c.rotate(p.a);c.fillStyle=`rgba(${p.c},${p.al})`;c.beginPath();c.moveTo(0,-r);c.bezierCurveTo(r*.9,-r*.4,r*.7,r*.7,0,r);c.bezierCurveTo(-r*.7,r*.7,-r*.9,-r*.4,0,-r);c.fill();c.restore()}
+ if(!RM){rx+=(mx-rx)*.14;ry+=(my-ry)*.14;cur.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)}};
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
